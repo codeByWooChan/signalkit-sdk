@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Intentionally empty. Host apps declare only the permissions, receiver and service they use,
+  so that an app collecting notifications only doesn't get SMS permissions merged in.
+  See the README for the declarations.
+-->
+<manifest />

@@ -1,0 +1,25 @@
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+captures/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+*.p12
+*.pem
+*.hprof
+*.log
+*.zip
+.env
+signing.properties
+
+# Local-only notes (not published)
+docs/private/

@@ -1,0 +1,26 @@
+plugins {
+    `maven-publish`
+    alias(libs.plugins.kotlin.jvm)
+}
+
+kotlin {
+    jvmToolchain(17)
+    explicitApi()
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    // Public ABI dump. Regenerate with `./gradlew updateKotlinAbi`; `check` runs checkKotlinAbi.
+    abiValidation()
+}
+
+dependencies {
+    testImplementation(libs.junit)
+}
+
+description = "SignalKit core: signal model, normalization, sensitive-content filter, dedup keys (pure Kotlin)"
+
+java { withSourcesJar() }
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") { from(components["java"]) }
+    }
+}

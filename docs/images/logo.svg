@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">SignalKit</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E5AA8"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <!-- message bubble with narrowing lines: messages in, only what matters out (same mark as the app launcher icon) -->
+  <path d="M40,28 H68 A12,12 0 0 1 80,40 V60 A12,12 0 0 1 68,72 H50 L37,82 L39,72 A12,12 0 0 1 28,60 V40 A12,12 0 0 1 40,28 Z" fill="#FFFFFF"/>
+  <g stroke="#1E5AA8" stroke-width="5" stroke-linecap="round">
+    <path d="M39,41 H69"/><path d="M44,50 H64"/><path d="M49,59 H59"/>
+  </g>
+</svg>

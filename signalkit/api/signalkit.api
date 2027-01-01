@@ -1,0 +1,82 @@
+public final class io/github/codebywoochan/signalkit/SignalKit {
+	public static final field Companion Lio/github/codebywoochan/signalkit/SignalKit$Companion;
+	public static final field READY_WAIT_MS J
+	public final fun addMatchedSink (Ljava/util/List;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lkotlin/jvm/functions/Function2;)Lio/github/codebywoochan/signalkit/collector/SinkRegistration;
+	public static synthetic fun addMatchedSink$default (Lio/github/codebywoochan/signalkit/SignalKit;Ljava/util/List;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/collector/SinkRegistration;
+	public final fun addSink (Lio/github/codebywoochan/signalkit/core/SignalSink;)Lio/github/codebywoochan/signalkit/collector/SinkRegistration;
+	public final fun awaitReady (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun capabilities ()Ljava/util/List;
+	public static final fun get ()Lio/github/codebywoochan/signalkit/SignalKit;
+	public final fun getConfig ()Lio/github/codebywoochan/signalkit/SignalKitConfig;
+	public static final fun getCurrentReadiness ()Lio/github/codebywoochan/signalkit/SignalKitState;
+	public final fun getInitFailure ()Ljava/lang/String;
+	public final fun getListenerConnection ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getManager ()Lio/github/codebywoochan/signalkit/storage/SignalManager;
+	public static final fun getOrNull ()Lio/github/codebywoochan/signalkit/SignalKit;
+	public final fun getPolicy ()Lio/github/codebywoochan/signalkit/core/SourcePolicy;
+	public final fun getReader ()Lio/github/codebywoochan/signalkit/storage/SignalReader;
+	public final fun getReadiness ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getSettings ()Lio/github/codebywoochan/signalkit/collector/CollectorSettings;
+	public final fun getSignals ()Lkotlinx/coroutines/flow/SharedFlow;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getStore ()Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public final fun historyReader ()Lio/github/codebywoochan/signalkit/collector/SmsHistoryReader;
+	public static final fun initialize (Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lio/github/codebywoochan/signalkit/SignalKit;
+	public final fun isCollectionEnabled ()Z
+	public static final fun isInitialized ()Z
+	public final fun missingPermissions ([Lio/github/codebywoochan/signalkit/collector/Feature;)Ljava/util/Set;
+	public final fun permissionStatus ()Ljava/util/Map;
+	public final fun readHistory (JJZLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun readHistory$default (Lio/github/codebywoochan/signalkit/SignalKit;JJZLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun rescanActiveNotifications ()Z
+	public static final fun resetForTesting ()V
+	public final fun retryInitialization (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setCollectionEnabled (Z)V
+	public final fun submit (Lio/github/codebywoochan/signalkit/core/RawSignal;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/codebywoochan/signalkit/SignalKit$Companion {
+	public final fun get ()Lio/github/codebywoochan/signalkit/SignalKit;
+	public final fun getCurrentReadiness ()Lio/github/codebywoochan/signalkit/SignalKitState;
+	public final fun getOrNull ()Lio/github/codebywoochan/signalkit/SignalKit;
+	public final fun initialize (Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lio/github/codebywoochan/signalkit/SignalKit;
+	public static synthetic fun initialize$default (Lio/github/codebywoochan/signalkit/SignalKit$Companion;Landroid/content/Context;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/SignalKit;
+	public final fun isInitialized ()Z
+	public final fun resetForTesting ()V
+}
+
+public final class io/github/codebywoochan/signalkit/SignalKitConfig {
+	public final fun getCollectorSettingsName ()Ljava/lang/String;
+	public final fun getDefaultRules ()Ljava/util/List;
+	public final fun getLifecycle ()Lio/github/codebywoochan/signalkit/collector/CollectorEvents;
+	public final fun getPolicy ()Lio/github/codebywoochan/signalkit/core/SourcePolicy;
+	public final fun getSinks ()Ljava/util/List;
+	public final fun getStorage ()Lio/github/codebywoochan/signalkit/storage/StoreConfig;
+}
+
+public final class io/github/codebywoochan/signalkit/SignalKitConfig$Builder {
+	public fun <init> ()V
+	public final fun addMatchedSink (Ljava/util/List;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun addMatchedSink$default (Lio/github/codebywoochan/signalkit/SignalKitConfig$Builder;Ljava/util/List;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public final fun addSink (Lio/github/codebywoochan/signalkit/core/SignalSink;)V
+	public final fun defaultRules ([Lio/github/codebywoochan/signalkit/rules/Rule;)V
+	public final fun getCollectorSettingsName ()Ljava/lang/String;
+	public final fun getLifecycle ()Lio/github/codebywoochan/signalkit/collector/CollectorEvents;
+	public final fun getPolicy ()Lio/github/codebywoochan/signalkit/core/SourcePolicy;
+	public final fun setCollectorSettingsName (Ljava/lang/String;)V
+	public final fun setLifecycle (Lio/github/codebywoochan/signalkit/collector/CollectorEvents;)V
+	public final fun setPolicy (Lio/github/codebywoochan/signalkit/core/SourcePolicy;)V
+	public final fun useStorage (Lio/github/codebywoochan/signalkit/storage/StoreConfig;Lio/github/codebywoochan/signalkit/core/KeyHasher;)V
+	public static synthetic fun useStorage$default (Lio/github/codebywoochan/signalkit/SignalKitConfig$Builder;Lio/github/codebywoochan/signalkit/storage/StoreConfig;Lio/github/codebywoochan/signalkit/core/KeyHasher;ILjava/lang/Object;)V
+}
+
+public final class io/github/codebywoochan/signalkit/SignalKitState : java/lang/Enum {
+	public static final field FAILED Lio/github/codebywoochan/signalkit/SignalKitState;
+	public static final field INITIALIZING Lio/github/codebywoochan/signalkit/SignalKitState;
+	public static final field NOT_INITIALIZED Lio/github/codebywoochan/signalkit/SignalKitState;
+	public static final field READY Lio/github/codebywoochan/signalkit/SignalKitState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/SignalKitState;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/SignalKitState;
+}
+

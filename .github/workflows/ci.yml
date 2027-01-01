@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v4
+        with:
+          # The SDK modules compile against 37.0; the integration-test app uses 37.1.
+          packages: "platforms;android-37.0 platforms;android-37.1 build-tools;37.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: API dumps present and up to date
+        run: ./gradlew verifyApiDumps checkKotlinAbi --stacktrace
+
+      - name: Unit tests (JVM and Robolectric)
+        run: ./gradlew test --stacktrace
+
+      - name: Lint
+        run: ./gradlew lint --stacktrace
+
+      - name: Release build and Maven Local publication
+        run: ./gradlew assembleRelease publishToMavenLocal --stacktrace
+
+      - name: Consumer integration tests (separate build, Maven Local only)
+        working-directory: integration-tests
+        run: ./gradlew :app:testDebugUnitTest :rules-only:test :storage-only:testDebugUnitTest :collector-only:assembleRelease :app:assembleRelease --stacktrace
+
+      - name: Check published artifacts
+        run: |
+          set -e
+          version="$(sed -n 's/^version=//p' gradle.properties)"
+          base="$HOME/.m2/repository/io/github/codebywoochan"
+          for a in signalkit-core signalkit-rules; do test -f "$base/$a/$version/$a-$version.jar"; done
+          for a in signalkit-collector signalkit-storage signalkit signalkit-testing; do test -f "$base/$a/$version/$a-$version.aar"; done
+          for f in $(find "$base" -name '*.aar'); do
+            if unzip -p "$f" AndroidManifest.xml | grep -q "uses-permission"; then echo "permission declared in $f"; exit 1; fi
+          done
+          for f in $(find "$base" -name '*.pom'); do grep -q "Apache License, Version 2.0" "$f" || { echo "license missing in $f"; exit 1; }; done
+
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          retention-days: 7

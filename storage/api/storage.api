@@ -1,0 +1,543 @@
+public final class io/github/codebywoochan/signalkit/storage/Checkpoint {
+	public fun <init> (Ljava/lang/String;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;JJ)Lio/github/codebywoochan/signalkit/storage/Checkpoint;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/Checkpoint;Ljava/lang/String;JJILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/Checkpoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getUpdatedAt ()J
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/Checkpoints {
+	public static final field IMPORT_COMPLETED_TO Ljava/lang/String;
+	public static final field IMPORT_STARTED_AT Ljava/lang/String;
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/storage/Checkpoints;
+	public static final field LAST_PURGE_AT Ljava/lang/String;
+	public static final field LAST_RECOVERY_AT Ljava/lang/String;
+	public static final field LISTENER_CONNECTED_AT Ljava/lang/String;
+	public static final field LISTENER_DISCONNECTED_AT Ljava/lang/String;
+	public final fun lastStored (Lio/github/codebywoochan/signalkit/core/CollectionPath;)Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/DayCount {
+	public fun <init> (JLjava/lang/String;I)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun copy (JLjava/lang/String;I)Lio/github/codebywoochan/signalkit/storage/DayCount;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/DayCount;JLjava/lang/String;IILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/DayCount;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getDay ()J
+	public final fun getSourceType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/DiagnosticSummary {
+	public fun <init> ()V
+	public fun <init> (IIIIIIIIIIILjava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (IIIIIIIIIIILjava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component10 ()I
+	public final fun component11 ()I
+	public final fun component12 ()Ljava/lang/Long;
+	public final fun component13 ()Ljava/lang/Long;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (IIIIIIIIIIILjava/lang/Long;Ljava/lang/Long;)Lio/github/codebywoochan/signalkit/storage/DiagnosticSummary;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/DiagnosticSummary;IIIIIIIIIIILjava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/DiagnosticSummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDuplicate ()I
+	public final fun getFailed ()I
+	public final fun getLastReceivedAt ()Ljava/lang/Long;
+	public final fun getLastStoredAt ()Ljava/lang/Long;
+	public final fun getNoRuleMatch ()I
+	public final fun getReceived ()I
+	public final fun getRequiredFieldMissing ()I
+	public final fun getRetried ()I
+	public final fun getSensitive ()I
+	public final fun getStorageDisabled ()I
+	public final fun getStored ()I
+	public final fun getStoredSuspect ()I
+	public final fun getStoredWithFieldErrors ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/EventFilter {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/lang/Long;Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/lang/Long;Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component10 ()Ljava/lang/Double;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/lang/Long;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Lio/github/codebywoochan/signalkit/core/SourceType;
+	public final fun component4 ()Lio/github/codebywoochan/signalkit/core/CollectionPath;
+	public final fun component5 ()Ljava/lang/Long;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/Double;
+	public final fun copy (Ljava/lang/Long;Ljava/lang/Long;Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Lio/github/codebywoochan/signalkit/storage/EventFilter;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/EventFilter;Ljava/lang/Long;Ljava/lang/Long;Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/EventFilter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveCount ()I
+	public final fun getFieldName ()Ljava/lang/String;
+	public final fun getFieldValue ()Ljava/lang/String;
+	public final fun getFrom ()Ljava/lang/Long;
+	public final fun getKeyword ()Ljava/lang/String;
+	public final fun getMaxNumber ()Ljava/lang/Double;
+	public final fun getMinNumber ()Ljava/lang/Double;
+	public final fun getPath ()Lio/github/codebywoochan/signalkit/core/CollectionPath;
+	public final fun getRuleId ()Ljava/lang/Long;
+	public final fun getSender ()Ljava/lang/String;
+	public final fun getSourcePackage ()Ljava/lang/String;
+	public final fun getSourceType ()Lio/github/codebywoochan/signalkit/core/SourceType;
+	public final fun getStoredFrom ()Ljava/lang/Long;
+	public final fun getToExclusive ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/KeystoreHmacHasher : io/github/codebywoochan/signalkit/core/KeyHasher {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun hash (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/KindCount {
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Lio/github/codebywoochan/signalkit/storage/KindCount;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/KindCount;Ljava/lang/String;IILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/KindCount;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getKind ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/KindPathCount {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;I)Lio/github/codebywoochan/signalkit/storage/KindPathCount;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/KindPathCount;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/KindPathCount;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/LifecycleLog {
+	public static final field DATA_CLEARED Ljava/lang/String;
+	public static final field DISPATCH_FAILED Ljava/lang/String;
+	public static final field INIT_FAILED Ljava/lang/String;
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/storage/LifecycleLog;
+	public static final field LISTENER_CONNECTED Ljava/lang/String;
+	public static final field LISTENER_DISCONNECTED Ljava/lang/String;
+	public static final field MAINTENANCE_FAILED Ljava/lang/String;
+	public static final field NOT_READY_TIMEOUT Ljava/lang/String;
+	public static final field RECOVERY Ljava/lang/String;
+	public static final field RETENTION_PURGE Ljava/lang/String;
+	public static final field SINK_SLOW Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/PipelinePreview {
+	public fun <init> (ZZZLio/github/codebywoochan/signalkit/rules/EngineResult;ZLio/github/codebywoochan/signalkit/core/IngestOutcome;Lio/github/codebywoochan/signalkit/core/EventType;Ljava/lang/String;Z)V
+	public synthetic fun <init> (ZZZLio/github/codebywoochan/signalkit/rules/EngineResult;ZLio/github/codebywoochan/signalkit/core/IngestOutcome;Lio/github/codebywoochan/signalkit/core/EventType;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Lio/github/codebywoochan/signalkit/rules/EngineResult;
+	public final fun component5 ()Z
+	public final fun component6 ()Lio/github/codebywoochan/signalkit/core/IngestOutcome;
+	public final fun component7 ()Lio/github/codebywoochan/signalkit/core/EventType;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy (ZZZLio/github/codebywoochan/signalkit/rules/EngineResult;ZLio/github/codebywoochan/signalkit/core/IngestOutcome;Lio/github/codebywoochan/signalkit/core/EventType;Ljava/lang/String;Z)Lio/github/codebywoochan/signalkit/storage/PipelinePreview;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/PipelinePreview;ZZZLio/github/codebywoochan/signalkit/rules/EngineResult;ZLio/github/codebywoochan/signalkit/core/IngestOutcome;Lio/github/codebywoochan/signalkit/core/EventType;Ljava/lang/String;ZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/PipelinePreview;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCollectionEnabled ()Z
+	public final fun getEngine ()Lio/github/codebywoochan/signalkit/rules/EngineResult;
+	public final fun getEventType ()Lio/github/codebywoochan/signalkit/core/EventType;
+	public final fun getExpectedOutcome ()Lio/github/codebywoochan/signalkit/core/IngestOutcome;
+	public final fun getMaskedBodyPreview ()Ljava/lang/String;
+	public final fun getSensitive ()Z
+	public final fun getSourceAllowed ()Z
+	public final fun getSourceSwitchOff ()Z
+	public final fun getWouldBeDuplicate ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/ProcessingLog {
+	public fun <init> (JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/codebywoochan/signalkit/storage/ProcessingLog;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/ProcessingLog;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/ProcessingLog;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getTime ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/RuleMatch {
+	public fun <init> (JIJLjava/lang/String;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()J
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (JIJLjava/lang/String;)Lio/github/codebywoochan/signalkit/storage/RuleMatch;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/RuleMatch;JIJLjava/lang/String;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/RuleMatch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMatchedAt ()J
+	public final fun getRuleId ()J
+	public final fun getRuleName ()Ljava/lang/String;
+	public final fun getRuleVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/RuleRepository {
+	public final fun allRules (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun delete (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun duplicate (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun enabledRules (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun get (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun observeRules ()Lkotlinx/coroutines/flow/Flow;
+	public final fun observeStats (J)Lkotlinx/coroutines/flow/Flow;
+	public final fun observeVersions (J)Lkotlinx/coroutines/flow/Flow;
+	public final fun restore (JILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun save (Lio/github/codebywoochan/signalkit/rules/Rule;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun saveIfAbsent (Lio/github/codebywoochan/signalkit/rules/Rule;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setEnabled (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun version (JILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/RuleStat {
+	public fun <init> (JILjava/lang/Long;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun copy (JILjava/lang/Long;)Lio/github/codebywoochan/signalkit/storage/RuleStat;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/RuleStat;JILjava/lang/Long;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/RuleStat;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLastAt ()Ljava/lang/Long;
+	public final fun getRuleId ()J
+	public final fun getToday ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/RuleValidationException : java/lang/IllegalArgumentException {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getIssues ()Ljava/util/List;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/RuleVersion {
+	public fun <init> (JIJLio/github/codebywoochan/signalkit/rules/Rule;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()J
+	public final fun component4 ()Lio/github/codebywoochan/signalkit/rules/Rule;
+	public final fun copy (JIJLio/github/codebywoochan/signalkit/rules/Rule;)Lio/github/codebywoochan/signalkit/storage/RuleVersion;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/RuleVersion;JIJLio/github/codebywoochan/signalkit/rules/Rule;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/RuleVersion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCreatedAt ()J
+	public final fun getRule ()Lio/github/codebywoochan/signalkit/rules/Rule;
+	public final fun getRuleId ()J
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/RunOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Z)V
+	public synthetic fun <init> (Ljava/util/Set;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/util/Set;Z)Lio/github/codebywoochan/signalkit/storage/RunOptions;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/RunOptions;Ljava/util/Set;ZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/RunOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExplicitUserAction ()Z
+	public final fun getRuleIds ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/codebywoochan/signalkit/storage/SignalManager {
+	public abstract fun countInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun countStoredInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteAllEvents (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteEvent (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteStoredInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getRetentionDays ()I
+	public abstract fun getRules ()Lio/github/codebywoochan/signalkit/storage/RuleRepository;
+	public abstract fun getSensitiveKeywords ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun purgeExpired (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setRetentionDays (I)V
+	public abstract fun setSensitiveKeywords (Ljava/util/Set;)V
+	public abstract fun updateProcessingStatus (Ljava/lang/String;Lio/github/codebywoochan/signalkit/core/ProcessingStatus;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/codebywoochan/signalkit/storage/SignalReader {
+	public abstract fun detail (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun diagnosticSummary (J)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun fieldNames ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun fieldsOf (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun listEvents (Lio/github/codebywoochan/signalkit/storage/EventFilter;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun pagedEvents (Lio/github/codebywoochan/signalkit/storage/EventFilter;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun recentEvents (I)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun totalEvents ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/SignalStore : io/github/codebywoochan/signalkit/core/SignalSink, io/github/codebywoochan/signalkit/storage/SignalManager, io/github/codebywoochan/signalkit/storage/SignalReader {
+	public static final field Companion Lio/github/codebywoochan/signalkit/storage/SignalStore$Companion;
+	public static final field DEFAULT_RETENTION_DAYS I
+	public static final field IMPORT_OVERLAP_MS J
+	public static final field LOG_RETENTION_DAYS J
+	public static final field PAGE_SIZE I
+	public static final field PREFS Ljava/lang/String;
+	public final fun accept (Lio/github/codebywoochan/signalkit/core/RawSignal;Lio/github/codebywoochan/signalkit/storage/RunOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun accept (Lio/github/codebywoochan/signalkit/core/RawSignal;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun checkpoints ()Lkotlinx/coroutines/flow/Flow;
+	public fun countInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun countStoredInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun create (Landroid/content/Context;Lio/github/codebywoochan/signalkit/core/SourcePolicy;)Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public static final fun create (Landroid/content/Context;Lio/github/codebywoochan/signalkit/core/SourcePolicy;Lio/github/codebywoochan/signalkit/storage/StoreConfig;)Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public static final fun create (Landroid/content/Context;Lio/github/codebywoochan/signalkit/core/SourcePolicy;Lio/github/codebywoochan/signalkit/storage/StoreConfig;Lio/github/codebywoochan/signalkit/core/KeyHasher;)Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public final fun daily (ILjava/time/ZoneId;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun daily$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;ILjava/time/ZoneId;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun databaseBytes ()J
+	public fun deleteAllEvents (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deleteEvent (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deleteInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deleteStoredInRange (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun detail (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun diagnosticSummary (J)Lkotlinx/coroutines/flow/Flow;
+	public final fun eventPackages ()Lkotlinx/coroutines/flow/Flow;
+	public final fun eventSenders ()Lkotlinx/coroutines/flow/Flow;
+	public fun fieldNames ()Lkotlinx/coroutines/flow/Flow;
+	public fun fieldsOf (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getConfig ()Lio/github/codebywoochan/signalkit/storage/StoreConfig;
+	public fun getRetentionDays ()I
+	public fun getRules ()Lio/github/codebywoochan/signalkit/storage/RuleRepository;
+	public fun getSensitiveKeywords ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun importResumeFrom (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun lastFailureAt ()Lkotlinx/coroutines/flow/Flow;
+	public final fun lastProcessedAt ()Lkotlinx/coroutines/flow/Flow;
+	public final fun lastReceivedAt ()Lkotlinx/coroutines/flow/Flow;
+	public final fun lastSmsEventTime (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun lastStoredAt ()Lkotlinx/coroutines/flow/Flow;
+	public fun listEvents (Lio/github/codebywoochan/signalkit/storage/EventFilter;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun listenerHistory (I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun listenerHistory$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun logCountsSince (J)Lkotlinx/coroutines/flow/Flow;
+	public final fun logLifecycle (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun logLifecycle$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun markImportCompleted (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun markImportStarted (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun numericFieldNames ()Lkotlinx/coroutines/flow/Flow;
+	public fun pagedEvents (Lio/github/codebywoochan/signalkit/storage/EventFilter;)Lkotlinx/coroutines/flow/Flow;
+	public final fun preview (Lio/github/codebywoochan/signalkit/core/RawSignal;ZLio/github/codebywoochan/signalkit/storage/RunOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun preview$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;Lio/github/codebywoochan/signalkit/core/RawSignal;ZLio/github/codebywoochan/signalkit/storage/RunOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun purgeExpired (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun purgeIfDue (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recentEvents (I)Lkotlinx/coroutines/flow/Flow;
+	public final fun recentLogs (I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun recentLogs$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun recentLogsOf (Ljava/lang/String;I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun recentLogsOf$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun recordFilteredOutcome (Lio/github/codebywoochan/signalkit/core/IngestOutcome;Lio/github/codebywoochan/signalkit/core/CollectionPath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun retentionCutoff ()Ljava/lang/Long;
+	public final fun sensitiveDetector ()Lio/github/codebywoochan/signalkit/core/SensitiveContentDetector;
+	public fun setRetentionDays (I)V
+	public fun setSensitiveKeywords (Ljava/util/Set;)V
+	public final fun todayCounts (Ljava/time/ZoneId;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun todayCounts$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;Ljava/time/ZoneId;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun todayCountsByPath (Ljava/time/ZoneId;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun todayCountsByPath$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;Ljava/time/ZoneId;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun todayStart (Ljava/time/ZoneId;)J
+	public static synthetic fun todayStart$default (Lio/github/codebywoochan/signalkit/storage/SignalStore;Ljava/time/ZoneId;ILjava/lang/Object;)J
+	public fun totalEvents ()Lkotlinx/coroutines/flow/Flow;
+	public fun updateProcessingStatus (Ljava/lang/String;Lio/github/codebywoochan/signalkit/core/ProcessingStatus;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/SignalStore$Companion {
+	public final fun create (Landroid/content/Context;Lio/github/codebywoochan/signalkit/core/SourcePolicy;)Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public final fun create (Landroid/content/Context;Lio/github/codebywoochan/signalkit/core/SourcePolicy;Lio/github/codebywoochan/signalkit/storage/StoreConfig;)Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public final fun create (Landroid/content/Context;Lio/github/codebywoochan/signalkit/core/SourcePolicy;Lio/github/codebywoochan/signalkit/storage/StoreConfig;Lio/github/codebywoochan/signalkit/core/KeyHasher;)Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public static synthetic fun create$default (Lio/github/codebywoochan/signalkit/storage/SignalStore$Companion;Landroid/content/Context;Lio/github/codebywoochan/signalkit/core/SourcePolicy;Lio/github/codebywoochan/signalkit/storage/StoreConfig;Lio/github/codebywoochan/signalkit/core/KeyHasher;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/SignalStore;
+	public final fun getINGEST_KINDS ()Ljava/util/List;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/StoreConfig {
+	public static final field Companion Lio/github/codebywoochan/signalkit/storage/StoreConfig$Companion;
+	public static final field DEFAULT_DATABASE_NAME Ljava/lang/String;
+	public static final field DEFAULT_KEYSTORE_ALIAS Ljava/lang/String;
+	public static final field DEFAULT_SETTINGS_NAME Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lio/github/codebywoochan/signalkit/storage/StoreConfig;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/StoreConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/StoreConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDatabaseName ()Ljava/lang/String;
+	public final fun getInMemory ()Z
+	public final fun getKeystoreAlias ()Ljava/lang/String;
+	public final fun getSettingsName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/StoreConfig$Companion {
+}
+
+public final class io/github/codebywoochan/signalkit/storage/StoredEvent {
+	public fun <init> (JLjava/lang/String;Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJJLjava/lang/Integer;Ljava/lang/String;Lio/github/codebywoochan/signalkit/core/EventType;Lio/github/codebywoochan/signalkit/core/ProcessingStatus;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;I)V
+	public final fun component1 ()J
+	public final fun component10 ()J
+	public final fun component11 ()Ljava/lang/Integer;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Lio/github/codebywoochan/signalkit/core/EventType;
+	public final fun component14 ()Lio/github/codebywoochan/signalkit/core/ProcessingStatus;
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component16 ()Ljava/lang/Long;
+	public final fun component17 ()Ljava/lang/Long;
+	public final fun component18 ()Ljava/util/List;
+	public final fun component19 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()Ljava/lang/String;
+	public final fun component21 ()Ljava/lang/String;
+	public final fun component22 ()I
+	public final fun component3 ()Lio/github/codebywoochan/signalkit/core/SourceType;
+	public final fun component4 ()Lio/github/codebywoochan/signalkit/core/CollectionPath;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()J
+	public final fun component9 ()J
+	public final fun copy (JLjava/lang/String;Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJJLjava/lang/Integer;Ljava/lang/String;Lio/github/codebywoochan/signalkit/core/EventType;Lio/github/codebywoochan/signalkit/core/ProcessingStatus;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;I)Lio/github/codebywoochan/signalkit/storage/StoredEvent;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/StoredEvent;JLjava/lang/String;Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJJLjava/lang/Integer;Ljava/lang/String;Lio/github/codebywoochan/signalkit/core/EventType;Lio/github/codebywoochan/signalkit/core/ProcessingStatus;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/StoredEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApplicationName ()Ljava/lang/String;
+	public final fun getContentHash ()Ljava/lang/String;
+	public final fun getDeduplicationKey ()Ljava/lang/String;
+	public final fun getDuplicateSuspectOf ()Ljava/lang/Long;
+	public final fun getEventId ()Ljava/lang/String;
+	public final fun getEventTime ()J
+	public final fun getEventType ()Lio/github/codebywoochan/signalkit/core/EventType;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getId ()J
+	public final fun getMaskedBody ()Ljava/lang/String;
+	public final fun getNotificationId ()Ljava/lang/Integer;
+	public final fun getNotificationKey ()Ljava/lang/String;
+	public final fun getPath ()Lio/github/codebywoochan/signalkit/core/CollectionPath;
+	public final fun getPreviousEventId ()Ljava/lang/Long;
+	public final fun getProcessingStatus ()Lio/github/codebywoochan/signalkit/core/ProcessingStatus;
+	public final fun getReceivedAt ()J
+	public final fun getRuleNames ()Ljava/util/List;
+	public final fun getSchemaVersion ()I
+	public final fun getSender ()Ljava/lang/String;
+	public final fun getSourcePackage ()Ljava/lang/String;
+	public final fun getSourceType ()Lio/github/codebywoochan/signalkit/core/SourceType;
+	public final fun getStoredAt ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/StoredEventDetail {
+	public fun <init> (Lio/github/codebywoochan/signalkit/storage/StoredEvent;Ljava/util/List;Lio/github/codebywoochan/signalkit/storage/StoredEvent;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Lio/github/codebywoochan/signalkit/storage/StoredEvent;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lio/github/codebywoochan/signalkit/storage/StoredEvent;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Lio/github/codebywoochan/signalkit/storage/StoredEvent;Ljava/util/List;Lio/github/codebywoochan/signalkit/storage/StoredEvent;Ljava/util/List;Ljava/util/List;)Lio/github/codebywoochan/signalkit/storage/StoredEventDetail;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/StoredEventDetail;Lio/github/codebywoochan/signalkit/storage/StoredEvent;Ljava/util/List;Lio/github/codebywoochan/signalkit/storage/StoredEvent;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/StoredEventDetail;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvent ()Lio/github/codebywoochan/signalkit/storage/StoredEvent;
+	public final fun getMatches ()Ljava/util/List;
+	public final fun getPrevious ()Lio/github/codebywoochan/signalkit/storage/StoredEvent;
+	public final fun getSameNotification ()Ljava/util/List;
+	public final fun getSuspects ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/StoredField {
+	public fun <init> (JLjava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Ljava/lang/String;Ljava/lang/Double;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun copy (JLjava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Ljava/lang/String;Ljava/lang/Double;)Lio/github/codebywoochan/signalkit/storage/StoredField;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/StoredField;JLjava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Ljava/lang/String;Ljava/lang/Double;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/StoredField;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNumber ()Ljava/lang/Double;
+	public final fun getRuleId ()J
+	public final fun getType ()Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/SyntheticRow {
+	public fun <init> (ZLjava/lang/String;JLjava/lang/String;J)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun copy (ZLjava/lang/String;JLjava/lang/String;J)Lio/github/codebywoochan/signalkit/storage/SyntheticRow;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/storage/SyntheticRow;ZLjava/lang/String;JLjava/lang/String;JILjava/lang/Object;)Lio/github/codebywoochan/signalkit/storage/SyntheticRow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEventTime ()J
+	public final fun getFieldName ()Ljava/lang/String;
+	public final fun getNumber ()J
+	public final fun getSender ()Ljava/lang/String;
+	public final fun getSms ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/storage/TestingHooksKt {
+	public static final fun eventCountForTesting (Lio/github/codebywoochan/signalkit/storage/SignalStore;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun insertSyntheticRows (Lio/github/codebywoochan/signalkit/storage/SignalStore;Ljava/util/List;JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

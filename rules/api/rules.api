@@ -1,0 +1,567 @@
+public final class io/github/codebywoochan/signalkit/rules/BodyStorage : java/lang/Enum {
+	public static final field MASKED Lio/github/codebywoochan/signalkit/rules/BodyStorage;
+	public static final field NONE Lio/github/codebywoochan/signalkit/rules/BodyStorage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/BodyStorage;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/rules/BodyStorage;
+}
+
+public abstract interface class io/github/codebywoochan/signalkit/rules/Condition {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/Condition$Companion;
+	public abstract fun getNegate ()Z
+}
+
+public final class io/github/codebywoochan/signalkit/rules/Condition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/ConditionGroup : io/github/codebywoochan/signalkit/rules/Condition {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/ConditionGroup$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/codebywoochan/signalkit/rules/GroupOperator;Ljava/util/List;Z)V
+	public synthetic fun <init> (Lio/github/codebywoochan/signalkit/rules/GroupOperator;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/codebywoochan/signalkit/rules/GroupOperator;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Z
+	public final fun copy (Lio/github/codebywoochan/signalkit/rules/GroupOperator;Ljava/util/List;Z)Lio/github/codebywoochan/signalkit/rules/ConditionGroup;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/ConditionGroup;Lio/github/codebywoochan/signalkit/rules/GroupOperator;Ljava/util/List;ZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/ConditionGroup;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public fun getNegate ()Z
+	public final fun getOperator ()Lio/github/codebywoochan/signalkit/rules/GroupOperator;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/codebywoochan/signalkit/rules/ConditionGroup$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/ConditionGroup$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/codebywoochan/signalkit/rules/ConditionGroup;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/codebywoochan/signalkit/rules/ConditionGroup;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/ConditionGroup$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/ConditionTrace {
+	public fun <init> (Lio/github/codebywoochan/signalkit/rules/Condition;ZLjava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/codebywoochan/signalkit/rules/Condition;ZLjava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/codebywoochan/signalkit/rules/Condition;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lio/github/codebywoochan/signalkit/rules/Condition;ZLjava/util/List;Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/ConditionTrace;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/ConditionTrace;Lio/github/codebywoochan/signalkit/rules/Condition;ZLjava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/ConditionTrace;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getCondition ()Lio/github/codebywoochan/signalkit/rules/Condition;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getResult ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/EngineResult {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lio/github/codebywoochan/signalkit/rules/EngineResult;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/EngineResult;Ljava/util/List;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/EngineResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBodyStorage ()Lio/github/codebywoochan/signalkit/rules/BodyStorage;
+	public final fun getEvaluations ()Ljava/util/List;
+	public final fun getMatches ()Ljava/util/List;
+	public final fun getShouldStore ()Z
+	public final fun getStoringMatches ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/ExtractedField {
+	public fun <init> (Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Ljava/lang/String;Ljava/lang/Double;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Ljava/lang/String;Ljava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun copy (Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Ljava/lang/String;Ljava/lang/Double;)Lio/github/codebywoochan/signalkit/rules/ExtractedField;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/ExtractedField;Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Ljava/lang/String;Ljava/lang/Double;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/ExtractedField;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNumber ()Ljava/lang/Double;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getType ()Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/ExtractionMethod : java/lang/Enum {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/ExtractionMethod$Companion;
+	public static final field KEYWORD_MAP Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;
+	public static final field REGEX Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/ExtractionMethod$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/FieldError {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/FieldError;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/FieldError;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/FieldError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/FieldSpec {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/FieldSpec$Companion;
+	public fun <init> (Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;Lio/github/codebywoochan/signalkit/rules/MatchTarget;Ljava/lang/String;ILjava/util/List;Ljava/lang/String;ZZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;Lio/github/codebywoochan/signalkit/rules/MatchTarget;Ljava/lang/String;ILjava/util/List;Ljava/lang/String;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component2 ()Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public final fun component3 ()Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;
+	public final fun component4 ()Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()I
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;Lio/github/codebywoochan/signalkit/rules/MatchTarget;Ljava/lang/String;ILjava/util/List;Ljava/lang/String;ZZZ)Lio/github/codebywoochan/signalkit/rules/FieldSpec;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/FieldSpec;Ljava/lang/String;Lio/github/codebywoochan/signalkit/rules/FieldType;Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;Lio/github/codebywoochan/signalkit/rules/MatchTarget;Ljava/lang/String;ILjava/util/List;Ljava/lang/String;ZZZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/FieldSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaseSensitive ()Z
+	public final fun getDateFormat ()Ljava/lang/String;
+	public final fun getGroup ()I
+	public final fun getKeywords ()Ljava/util/List;
+	public final fun getMethod ()Lio/github/codebywoochan/signalkit/rules/ExtractionMethod;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNormalizeWhitespace ()Z
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getTarget ()Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public final fun getType ()Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/codebywoochan/signalkit/rules/FieldSpec$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/FieldSpec$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/codebywoochan/signalkit/rules/FieldSpec;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/codebywoochan/signalkit/rules/FieldSpec;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/FieldSpec$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/FieldType : java/lang/Enum {
+	public static final field BOOLEAN Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/FieldType$Companion;
+	public static final field DATETIME Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public static final field DECIMAL Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public static final field ENUM Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public static final field INTEGER Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public static final field STRING Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/FieldType;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/rules/FieldType;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/FieldType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/GroupOperator : java/lang/Enum {
+	public static final field AND Lio/github/codebywoochan/signalkit/rules/GroupOperator;
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/GroupOperator$Companion;
+	public static final field OR Lio/github/codebywoochan/signalkit/rules/GroupOperator;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/GroupOperator;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/rules/GroupOperator;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/GroupOperator$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/KeywordMapping {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/KeywordMapping$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/KeywordMapping;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/KeywordMapping;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/KeywordMapping;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKeyword ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/codebywoochan/signalkit/rules/KeywordMapping$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/KeywordMapping$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/codebywoochan/signalkit/rules/KeywordMapping;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/codebywoochan/signalkit/rules/KeywordMapping;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/KeywordMapping$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchCondition : io/github/codebywoochan/signalkit/rules/Condition {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/MatchCondition$Companion;
+	public fun <init> (Lio/github/codebywoochan/signalkit/rules/MatchTarget;Lio/github/codebywoochan/signalkit/rules/MatchOperator;Ljava/lang/String;ZZZ)V
+	public synthetic fun <init> (Lio/github/codebywoochan/signalkit/rules/MatchTarget;Lio/github/codebywoochan/signalkit/rules/MatchOperator;Ljava/lang/String;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public final fun component2 ()Lio/github/codebywoochan/signalkit/rules/MatchOperator;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy (Lio/github/codebywoochan/signalkit/rules/MatchTarget;Lio/github/codebywoochan/signalkit/rules/MatchOperator;Ljava/lang/String;ZZZ)Lio/github/codebywoochan/signalkit/rules/MatchCondition;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/MatchCondition;Lio/github/codebywoochan/signalkit/rules/MatchTarget;Lio/github/codebywoochan/signalkit/rules/MatchOperator;Ljava/lang/String;ZZZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/MatchCondition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaseSensitive ()Z
+	public fun getNegate ()Z
+	public final fun getNormalizeWhitespace ()Z
+	public final fun getOperator ()Lio/github/codebywoochan/signalkit/rules/MatchOperator;
+	public final fun getTarget ()Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/codebywoochan/signalkit/rules/MatchCondition$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/MatchCondition$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/codebywoochan/signalkit/rules/MatchCondition;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/codebywoochan/signalkit/rules/MatchCondition;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchCondition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchOperator : java/lang/Enum {
+	public static final field CONTAINS Lio/github/codebywoochan/signalkit/rules/MatchOperator;
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/MatchOperator$Companion;
+	public static final field EXACT Lio/github/codebywoochan/signalkit/rules/MatchOperator;
+	public static final field REGEX Lio/github/codebywoochan/signalkit/rules/MatchOperator;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/MatchOperator;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/rules/MatchOperator;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchOperator$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchTarget : java/lang/Enum {
+	public static final field BODY Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/MatchTarget$Companion;
+	public static final field PACKAGE Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public static final field SENDER Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public static final field TEXT Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public static final field TITLE Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/rules/MatchTarget;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchTarget$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchedEvent {
+	public fun <init> (Lio/github/codebywoochan/signalkit/core/SourceType;Lio/github/codebywoochan/signalkit/core/CollectionPath;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun getApplicationName ()Ljava/lang/String;
+	public final fun getDedupKey ()Ljava/lang/String;
+	public final fun getEventTime ()J
+	public final fun getMatches ()Ljava/util/List;
+	public final fun getNotificationKey ()Ljava/lang/String;
+	public final fun getPath ()Lio/github/codebywoochan/signalkit/core/CollectionPath;
+	public final fun getReceivedAt ()J
+	public final fun getSender ()Ljava/lang/String;
+	public final fun getSourcePackage ()Ljava/lang/String;
+	public final fun getSourceType ()Lio/github/codebywoochan/signalkit/core/SourceType;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchedRule {
+	public fun <init> (JLjava/lang/String;ILjava/util/List;Ljava/util/List;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (JLjava/lang/String;ILjava/util/List;Ljava/util/List;)Lio/github/codebywoochan/signalkit/rules/MatchedRule;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/MatchedRule;JLjava/lang/String;ILjava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/MatchedRule;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun field (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/ExtractedField;
+	public final fun getFieldErrors ()Ljava/util/List;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getRuleId ()J
+	public final fun getRuleName ()Ljava/lang/String;
+	public final fun getRuleVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchedSignalSink : io/github/codebywoochan/signalkit/core/SignalSink {
+	public fun <init> (Ljava/util/List;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lio/github/codebywoochan/signalkit/rules/RuleEngine;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Ljava/util/List;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lio/github/codebywoochan/signalkit/rules/RuleEngine;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lkotlin/jvm/functions/Function0;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lio/github/codebywoochan/signalkit/rules/RuleEngine;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;Lio/github/codebywoochan/signalkit/core/KeyHasher;Lio/github/codebywoochan/signalkit/rules/RuleEngine;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun accept (Lio/github/codebywoochan/signalkit/core/RawSignal;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun evaluate (Lio/github/codebywoochan/signalkit/core/RawSignal;)Lio/github/codebywoochan/signalkit/rules/MatchedEvent;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/MatchedSignalSinkKt {
+	public static final fun toRuleInput (Lio/github/codebywoochan/signalkit/core/RawSignal;Ljava/time/ZoneId;)Lio/github/codebywoochan/signalkit/rules/RuleInput;
+	public static synthetic fun toRuleInput$default (Lio/github/codebywoochan/signalkit/core/RawSignal;Ljava/time/ZoneId;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/RuleInput;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RegexTimeoutException : java/lang/RuntimeException {
+	public fun <init> ()V
+}
+
+public final class io/github/codebywoochan/signalkit/rules/Rule {
+	public fun <init> (JLjava/lang/String;ZILio/github/codebywoochan/signalkit/rules/StoragePolicy;Lio/github/codebywoochan/signalkit/rules/RuleDefinition;)V
+	public synthetic fun <init> (JLjava/lang/String;ZILio/github/codebywoochan/signalkit/rules/StoragePolicy;Lio/github/codebywoochan/signalkit/rules/RuleDefinition;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()I
+	public final fun component5 ()Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+	public final fun component6 ()Lio/github/codebywoochan/signalkit/rules/RuleDefinition;
+	public final fun copy (JLjava/lang/String;ZILio/github/codebywoochan/signalkit/rules/StoragePolicy;Lio/github/codebywoochan/signalkit/rules/RuleDefinition;)Lio/github/codebywoochan/signalkit/rules/Rule;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/Rule;JLjava/lang/String;ZILio/github/codebywoochan/signalkit/rules/StoragePolicy;Lio/github/codebywoochan/signalkit/rules/RuleDefinition;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/Rule;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefinition ()Lio/github/codebywoochan/signalkit/rules/RuleDefinition;
+	public final fun getEnabled ()Z
+	public final fun getId ()J
+	public final fun getName ()Ljava/lang/String;
+	public final fun getStoragePolicy ()Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleDefinition {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/RuleDefinition$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/codebywoochan/signalkit/rules/SourceFilter;Lio/github/codebywoochan/signalkit/rules/ConditionGroup;Ljava/util/List;)V
+	public synthetic fun <init> (Lio/github/codebywoochan/signalkit/rules/SourceFilter;Lio/github/codebywoochan/signalkit/rules/ConditionGroup;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/codebywoochan/signalkit/rules/SourceFilter;
+	public final fun component2 ()Lio/github/codebywoochan/signalkit/rules/ConditionGroup;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Lio/github/codebywoochan/signalkit/rules/SourceFilter;Lio/github/codebywoochan/signalkit/rules/ConditionGroup;Ljava/util/List;)Lio/github/codebywoochan/signalkit/rules/RuleDefinition;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/RuleDefinition;Lio/github/codebywoochan/signalkit/rules/SourceFilter;Lio/github/codebywoochan/signalkit/rules/ConditionGroup;Ljava/util/List;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/RuleDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCondition ()Lio/github/codebywoochan/signalkit/rules/ConditionGroup;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getSources ()Lio/github/codebywoochan/signalkit/rules/SourceFilter;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/codebywoochan/signalkit/rules/RuleDefinition$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/RuleDefinition$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/codebywoochan/signalkit/rules/RuleDefinition;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/codebywoochan/signalkit/rules/RuleDefinition;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleDefinition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleEngine {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/RuleEngine$Companion;
+	public static final field MAX_FIELD_TEXT I
+	public fun <init> ()V
+	public fun <init> (Lio/github/codebywoochan/signalkit/rules/SafeRegex;)V
+	public synthetic fun <init> (Lio/github/codebywoochan/signalkit/rules/SafeRegex;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun evaluate (Lio/github/codebywoochan/signalkit/rules/RuleInput;Ljava/util/List;Z)Lio/github/codebywoochan/signalkit/rules/EngineResult;
+	public static synthetic fun evaluate$default (Lio/github/codebywoochan/signalkit/rules/RuleEngine;Lio/github/codebywoochan/signalkit/rules/RuleInput;Ljava/util/List;ZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/EngineResult;
+	public final fun evaluateRule (Lio/github/codebywoochan/signalkit/rules/RuleInput;Lio/github/codebywoochan/signalkit/rules/Rule;)Lio/github/codebywoochan/signalkit/rules/RuleEvaluation;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleEngine$Companion {
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleEvaluation {
+	public fun <init> (Lio/github/codebywoochan/signalkit/rules/Rule;ZLio/github/codebywoochan/signalkit/rules/ConditionTrace;Ljava/util/List;Ljava/util/List;Z)V
+	public final fun component1 ()Lio/github/codebywoochan/signalkit/rules/Rule;
+	public final fun component2 ()Z
+	public final fun component3 ()Lio/github/codebywoochan/signalkit/rules/ConditionTrace;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Z
+	public final fun copy (Lio/github/codebywoochan/signalkit/rules/Rule;ZLio/github/codebywoochan/signalkit/rules/ConditionTrace;Ljava/util/List;Ljava/util/List;Z)Lio/github/codebywoochan/signalkit/rules/RuleEvaluation;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/RuleEvaluation;Lio/github/codebywoochan/signalkit/rules/Rule;ZLio/github/codebywoochan/signalkit/rules/ConditionTrace;Ljava/util/List;Ljava/util/List;ZILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/RuleEvaluation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFieldErrors ()Ljava/util/List;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getMatched ()Z
+	public final fun getRule ()Lio/github/codebywoochan/signalkit/rules/Rule;
+	public final fun getSourceMatched ()Z
+	public final fun getTrace ()Lio/github/codebywoochan/signalkit/rules/ConditionTrace;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleInput {
+	public fun <init> (Lio/github/codebywoochan/signalkit/core/SourceType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/time/ZoneId;)V
+	public synthetic fun <init> (Lio/github/codebywoochan/signalkit/core/SourceType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/time/ZoneId;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/codebywoochan/signalkit/core/SourceType;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()J
+	public final fun component7 ()Ljava/time/ZoneId;
+	public final fun copy (Lio/github/codebywoochan/signalkit/core/SourceType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/time/ZoneId;)Lio/github/codebywoochan/signalkit/rules/RuleInput;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/RuleInput;Lio/github/codebywoochan/signalkit/core/SourceType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/time/ZoneId;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/RuleInput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getEventTime ()J
+	public final fun getPackageName ()Ljava/lang/String;
+	public final fun getSender ()Ljava/lang/String;
+	public final fun getSourceType ()Lio/github/codebywoochan/signalkit/core/SourceType;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getZone ()Ljava/time/ZoneId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleJson {
+	public static final field FORMAT_VERSION I
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/RuleJson;
+	public final fun decode (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/RuleDefinition;
+	public final fun encode (Lio/github/codebywoochan/signalkit/rules/RuleDefinition;)Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/RuleValidator {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/RuleValidator;
+	public static final field MAX_DEPTH I
+	public static final field MAX_FIELDS I
+	public static final field MAX_NODES I
+	public final fun validate (Lio/github/codebywoochan/signalkit/rules/Rule;)Ljava/util/List;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/SafeRegex {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/SafeRegex$Companion;
+	public static final field DEFAULT_TIMEOUT_MS J
+	public static final field MAX_INPUT_LENGTH I
+	public static final field MAX_PATTERN_LENGTH I
+	public fun <init> ()V
+	public fun <init> (J)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun compile (Ljava/lang/String;Z)Lkotlin/text/Regex;
+	public final fun find (Lkotlin/text/Regex;Ljava/lang/String;)Lkotlin/text/MatchResult;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/SafeRegex$Companion {
+	public final fun groupCount (Ljava/lang/String;)I
+	public final fun validate (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/SourceFilter {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/SourceFilter$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)Lio/github/codebywoochan/signalkit/rules/SourceFilter;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/SourceFilter;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/SourceFilter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPackages ()Ljava/util/Set;
+	public final fun getSenders ()Ljava/util/Set;
+	public final fun getSourceTypes ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/codebywoochan/signalkit/rules/SourceFilter$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/SourceFilter$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/codebywoochan/signalkit/rules/SourceFilter;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/codebywoochan/signalkit/rules/SourceFilter;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/SourceFilter$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/StoragePolicy : java/lang/Enum {
+	public static final field Companion Lio/github/codebywoochan/signalkit/rules/StoragePolicy$Companion;
+	public static final field DISABLED Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+	public static final field ENCRYPTED Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+	public static final field EXTRACTED_ONLY Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+	public static final field MASKED Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+	public static fun values ()[Lio/github/codebywoochan/signalkit/rules/StoragePolicy;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/StoragePolicy$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/TextMasker {
+	public static final field INSTANCE Lio/github/codebywoochan/signalkit/rules/TextMasker;
+	public final fun mask (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/github/codebywoochan/signalkit/rules/ValidationIssue {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/codebywoochan/signalkit/rules/ValidationIssue;
+	public static synthetic fun copy$default (Lio/github/codebywoochan/signalkit/rules/ValidationIssue;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/codebywoochan/signalkit/rules/ValidationIssue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

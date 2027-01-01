@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
+  <title id="t">SignalKit SDK</title>
+  <desc id="d">Rule-based SMS &amp; notification collection for Android</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1B44"/>
+      <stop offset="0.55" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E5AA8"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <!-- faint filter motif (narrowing lines, as in the logo) -->
+  <g stroke="#FFFFFF" stroke-linecap="round" stroke-width="26" opacity="0.07">
+    <path d="M1010,92 H1230"/><path d="M1050,160 H1190"/><path d="M1090,228 H1150"/>
+  </g>
+  <g transform="translate(88 80)">
+    <rect width="160" height="160" rx="36" fill="url(#mark)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+    <g transform="translate(80 80) scale(2.5) translate(-54 -55)">
+      <path d="M40,28 H68 A12,12 0 0 1 80,40 V60 A12,12 0 0 1 68,72 H50 L37,82 L39,72 A12,12 0 0 1 28,60 V40 A12,12 0 0 1 40,28 Z" fill="#FFFFFF"/>
+      <g stroke="#1E5AA8" stroke-width="5" stroke-linecap="round"><path d="M39,41 H69"/><path d="M44,50 H64"/><path d="M49,59 H59"/></g>
+    </g>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+    <text x="296" y="150" fill="#FFFFFF" font-size="76" font-weight="700" letter-spacing="-1">SignalKit SDK</text>
+    <text x="299" y="204" fill="#DBE7FE" font-size="36" font-weight="500">Rule-based SMS &amp; notification collection</text>
+    <text x="299" y="250" fill="#A9C2F7" font-size="26">for Android · Privacy gate · User-defined rules · No network</text>
+  </g>
+</svg>
