@@ -2,29 +2,36 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may contain breaking changes; they are listed here and show up in the ABI dumps (`*/api/*.api`).
 
-## [0.1.0] — Unreleased
+## [Unreleased]
 
-First public version. Artifacts: `io.github.codebywoochan:signalkit`, `signalkit-core`, `signalkit-rules`, `signalkit-collector`, `signalkit-storage`, `signalkit-testing`.
+## [0.1.0]
+<!-- Add the release date (YYYY-MM-DD) when the v0.1.0 tag is created. -->
+
+First public release. Artifacts: `io.github.codebywoochan:signalkit`, `signalkit-core`, `signalkit-rules`, `signalkit-collector`, `signalkit-storage` and `signalkit-testing`. Not published to Maven Central; build from source and use Maven Local.
 
 ### Added
-- Collection of realtime SMS (`SmsReceiver`), app notifications (`SignalNotificationListener`, including recovery of notifications still in the shade) and SMS/MMS inbox history (`SmsHistoryReader`, `SignalKit.readHistory`).
-- A privacy gate in `SignalCollector` that runs before any sink or observer: collection switch, allowed sender/app, sensitive-content filter.
-- Rule engine with AND/OR/NOT conditions, time-limited regular expressions, typed field extraction, required fields and rule validation.
-- `MatchedSignalSink` / `addMatchedSink`: deliver only rule matches (extracted fields, rule id and version, event time, path and `dedupKey`) without message bodies and without Room.
-- Optional Room storage (`SignalStore`, `SignalReader`, `SignalManager`) with HMAC dedup keys backed by Android Keystore, search, paging, retention, processing logs and deletion by event time or stored time.
-- Initialization state (`readiness`, `awaitReady()`, `initFailure`, `retryInitialization()`) so signals that arrive while default rules are being registered are not evaluated without them.
-- Permission and capability reporting (`permissionStatus()`, `missingPermissions()`, `capabilities()`).
-- Kotlin ABI dumps for every published module and a guard against empty dumps (`verifyApiDumps`).
-- Consumer-side integration tests in `integration-tests/` that use only Maven Local coordinates.
-- `SenderNormalizer.dedupForm`: the sender form used inside SMS dedup keys.
+- **Realtime SMS collection** through `SmsReceiver`.
+- **Notification collection** through `SignalNotificationListener`, including recovery of notifications still shown when the listener reconnects.
+- **SMS and MMS history import** from the default SMS app's inbox (`SignalKit.readHistory`, `SmsHistoryReader`), started explicitly by the user.
+- **Privacy gate** in `SignalCollector` before any sink or observer: collection and source switches, sender and app allow lists, and a keyword-based sensitive-content filter (built-in Korean and English OTP and password patterns plus host keywords).
+- **Source allow lists**: senders are compared in a normalized form; alphanumeric sender IDs stay distinct from numbers that share their digits.
+- **Rule engine** (pure Kotlin/JVM): AND/OR/NOT conditions, keywords, time-limited regular expressions, typed field extraction (string, integer, decimal, date-time, boolean, enum), required fields, rule versions and validation.
+- **`MatchedSignalSink` / `addMatchedSink`**: deliver only rule matches (extracted fields, rule id and version, source, times and `dedupKey`) without the message body, with any database and without Room.
+- **Duplicate detection**: versioned dedup keys per source message, identical for realtime and history copies when the same `KeyHasher` is used; Keystore HMAC by default in `addMatchedSink` and SDK storage.
+- **Optional Room storage** (`SignalStore`, `SignalReader`, `SignalManager`): search, paging, retention, optional masked bodies, duplicate-suspect flags, rule version history and deletion by event or stored time.
+- **Collection diagnostics**: initialization state (`readiness`, `awaitReady()`), permission and capability reports, listener connection state and content-free processing logs.
+- **Modular artifacts**: `core` and `rules` without Android, `collector` without Room, and the `signalkit` entry point that combines them.
+- **Testing utilities** (`signalkit-testing`) and an opt-in testing API for synthetic data.
+- Kotlin ABI dumps for every published module, and consumer integration tests in `integration-tests/` that use only Maven Local coordinates.
+- Used by the [SignalKit reference app](https://github.com/codeByWooChan/signalkit-app).
 
-### Fixed
-- Alphanumeric sender IDs that share digits (`BANK123`, `SHOP123`, `123`) no longer normalize to the same value, so allowing one no longer admits the others, in realtime SMS, history import and rule sender filters. SMS dedup keys are unchanged. An allow-list entry saved by an earlier build for such an ID holds only the digits and no longer matches the ID; add the sender again.
-- Exceptions thrown by a host `SourcePolicy` or `CollectorEvents` no longer crash the SMS receiver or notification listener, and no longer skip the remaining sinks; a failing policy is treated as "not allowed".
-- Best-effort logging and checkpoint writes in storage no longer swallow coroutine cancellation.
-
-### Notes
-- Compiled with Kotlin 2.4, targeting Kotlin API/language 2.2 and stdlib 2.2.0. Verified with consumers on Kotlin 2.2 and 2.4.
-- Licensed under the Apache License 2.0.
-- Library manifests declare no permissions; hosts declare only what they use.
-- User-facing strings returned by the SDK (capability reasons, validation and field-extraction messages) are English. Apps can show their own text based on `Feature`, `CapabilityStatus` and validation paths.
+### Known limitations
+- Android permissions (`RECEIVE_SMS`, `READ_SMS`, notification access) must be declared and requested by the host app. Restricted settings, battery management and force-stop can block or pause collection, and Android 15+ and 17 withhold one-time-code content.
+- RCS chats and long MMS do not arrive as SMS and RCS history is not readable; they are available only as far as the messaging app's notifications show them.
+- Notifications dismissed while the listener was disconnected cannot be recovered.
+- Deduplication works per source message; an SMS and a notification about the same transaction are different messages, and merging them is up to the host app.
+- Sinks are called once per signal while the process is alive, with no retry or persistent queue; the `signals` flow may drop events.
+- Sender normalization handles the Korean country code only, and built-in sensitive keywords cover Korean and English.
+- User-facing strings returned by the SDK are English; apps localize them by `Feature`, `CapabilityStatus` and validation paths.
+- Compiled with Kotlin 2.4, targeting Kotlin API/language 2.2; verified with consumers on Kotlin 2.2 and 2.4 only.
+- APIs may change before 1.0.

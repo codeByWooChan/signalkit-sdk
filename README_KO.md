@@ -3,10 +3,11 @@
 <p align="center"><a href="README.md">English</a> · <b>한국어</b></p>
 
 <p align="center">
+  <a href="https://github.com/codeByWooChan/signalkit-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/codeByWooChan/signalkit-sdk/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2563EB"></a>
   <img alt="Kotlin 2.4 (API 2.2)" src="https://img.shields.io/badge/Kotlin-2.4%20(API%202.2)-7F52FF?logo=kotlin&logoColor=white">
   <img alt="Android minSdk 26" src="https://img.shields.io/badge/Android-minSdk%2026-3DDC84?logo=android&logoColor=white">
-  <img alt="Gradle 9.6" src="https://img.shields.io/badge/Gradle-9.6-02303A?logo=gradle&logoColor=white">
-  <img alt="Version 0.1.0-SNAPSHOT" src="https://img.shields.io/badge/version-0.1.0--SNAPSHOT-2563EB">
+  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-2563EB">
   <img alt="Not published to Maven Central" src="https://img.shields.io/badge/Maven%20Central-not%20published-64748B">
 </p>
 
@@ -15,7 +16,7 @@
 - `addMatchedSink` 를 쓰면 **일치한 결과만** 받습니다: 추출값, 규칙 ID·버전, 출처와 시각, 중복 키. 본문과 제목은 들어 있지 않습니다. 필요하면 더 낮은 수준의 sink 로 원문 전체를 받을 수도 있습니다([앱 코드가 받는 내용](#앱-코드가-받는-내용)).
 - 네트워크 코드가 없고, 라이브러리 Manifest 는 권한을 추가하지 않습니다.
 
-> **상태: 0.1.0-SNAPSHOT — Maven Central 미배포.** 직접 빌드해 Maven Local 로 사용합니다([설치](#설치)). 1.0 전까지 API 가 바뀔 수 있습니다.
+> **상태: 0.1.0 — Maven Central 미배포.** 소스에서 빌드해 Maven Local 로 사용합니다([설치](#설치)). 1.0 전까지 API 가 바뀔 수 있습니다.
 
 ```kotlin
 class LedgerApp : Application() {
@@ -67,7 +68,7 @@ class LedgerApp : Application() {
 ```bash
 git clone https://github.com/codeByWooChan/signalkit-sdk.git
 cd signalkit-sdk
-./gradlew publishToMavenLocal        # JDK 17, Android SDK platform 37
+./gradlew publishToMavenLocal        # JDK 17, Android SDK platform 37; installs 0.1.0 into ~/.m2
 ```
 
 ```kotlin
@@ -84,9 +85,11 @@ dependencyResolutionManagement {
 }
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.codebywoochan:signalkit:0.1.0-SNAPSHOT")
+    implementation("io.github.codebywoochan:signalkit:0.1.0")   // resolved from Maven Local, not Maven Central
 }
 ```
+
+같은 PC 에서 `publishToMavenLocal` 을 먼저 실행해야 의존성이 해결됩니다. 의존성만 추가해서는 아무것도 내려받지 않습니다. `main` 대신 특정 릴리스를 빌드하려면 해당 태그를 clone 하세요(예: `git clone --branch v0.1.0 …`). 태그 목록은 [Releases](https://github.com/codeByWooChan/signalkit-sdk/releases) 에 있습니다.
 
 ## 빠른 시작
 1. **Manifest:** 쓰는 것만 선언합니다.

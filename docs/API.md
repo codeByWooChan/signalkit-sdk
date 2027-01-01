@@ -1,4 +1,4 @@
-# Public API (0.1.0-SNAPSHOT)
+# Public API (0.1.0)
 
 The authoritative list is the ABI dump of each module: `core/api/core.api`, `rules/api/rules.api`, `collector/api/collector.api`, `storage/api/storage.api`, `signalkit/api/signalkit.api`. `./gradlew check` fails if the code and the dumps differ (see "API compatibility" below).
 
