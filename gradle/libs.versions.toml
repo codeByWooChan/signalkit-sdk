@@ -1,6 +1,7 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.4.10"
+dokka = "2.3.1"
 ksp = "2.3.16"
 # Exposed in the public API (Flow), so it lands on consumers' compile classpath.
 # Pinned to a release built with Kotlin 2.1 so Kotlin 2.2 consumers can read its metadata.
@@ -36,3 +37,4 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room", version.ref = "room" }
+dokka-javadoc = { id = "org.jetbrains.dokka-javadoc", version.ref = "dokka" }

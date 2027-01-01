@@ -1,6 +1,7 @@
 plugins {
     `maven-publish`
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.dokka.javadoc)
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -22,7 +23,13 @@ dependencies {
 
 description = "SignalKit rules: user-defined rule engine and field extraction (pure Kotlin)"
 
-java { withSourcesJar() }
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// The -javadoc.jar holds the KDoc API reference (Dokka, javadoc layout) instead of the empty Java javadoc.
+tasks.named<Jar>("javadocJar") { from(tasks.named("dokkaGeneratePublicationJavadoc")) }
 
 publishing {
     publications {

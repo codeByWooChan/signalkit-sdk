@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.room) apply false
+    alias(libs.plugins.dokka.javadoc) apply false
 }
 
 plugins.apply("base")
@@ -58,9 +59,29 @@ val artifactIds = mapOf(
     "testing" to "signalkit-testing",
 )
 
+/*
+ * Maven Central signing (docs/PUBLISHING.md). Off unless -PcentralSigning=true, which only the publish
+ * workflow passes. The ASCII-armored key and its passphrase are read from the SIGNING_KEY and
+ * SIGNING_PASSWORD environment variables and kept in memory; they never reach files, logs or arguments.
+ */
+val centralSigning = providers.gradleProperty("centralSigning").map { it.toBoolean() }.getOrElse(false)
+val signingKey = providers.environmentVariable("SIGNING_KEY")
+val signingPassword = providers.environmentVariable("SIGNING_PASSWORD")
+if (centralSigning && signingKey.orNull.isNullOrBlank()) {
+    throw GradleException("centralSigning=true needs the SIGNING_KEY and SIGNING_PASSWORD environment variables")
+}
+
 subprojects {
     plugins.withId("maven-publish") {
+        apply(plugin = "signing")
         extensions.configure<PublishingExtension> {
+            repositories {
+                // Staging repository that becomes the Central Portal bundle (see gradle/central-publishing.gradle.kts).
+                maven {
+                    name = "centralBundle"
+                    url = uri(rootProject.layout.buildDirectory.dir("central/repository"))
+                }
+            }
             publications.withType<MavenPublication>().configureEach {
                 artifactId = artifactIds.getValue(project.name)
                 pom {
@@ -84,9 +105,18 @@ subprojects {
                     scm {
                         url.set("https://github.com/codeByWooChan/signalkit-sdk")
                         connection.set("scm:git:https://github.com/codeByWooChan/signalkit-sdk.git")
+                        developerConnection.set("scm:git:ssh://git@github.com/codeByWooChan/signalkit-sdk.git")
                     }
                 }
             }
         }
+        if (centralSigning) {
+            extensions.configure<SigningExtension> {
+                useInMemoryPgpKeys(signingKey.get(), signingPassword.orNull)
+                sign(extensions.getByType<PublishingExtension>().publications)
+            }
+        }
     }
 }
+
+apply(from = "gradle/central-publishing.gradle.kts")

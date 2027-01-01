@@ -10,6 +10,8 @@ cd integration-tests && ./gradlew :app:testDebugUnitTest :rules-only:test :stora
 ```
 JDK 17 and Android SDK platform 37 are required.
 
+Releases and Maven Central publishing: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
 ## Rules
 - **Never put real messages, phone numbers, account/card numbers or credentials** in code, tests, docs or issues. Use synthetic data only: numbers `1588-0000`, `010-0000-0000`, packages `com.example.*`.
 - Never log, throw or persist message body / title / sender in logs or exceptions. Log only outcome kinds and exception class names.

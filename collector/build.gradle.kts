@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    publishing { singleVariant("release") { withSourcesJar() } }
+    publishing { singleVariant("release") { withSourcesJar(); withJavadocJar() } }
     namespace = "io.github.codebywoochan.signalkit.collector"
     compileSdk = 37 // Not 37.1: the AAR's minCompileSdk would force it on host apps
     defaultConfig {

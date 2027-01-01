@@ -14,7 +14,8 @@
   ],
   "excludeFiles": [
     "CHANGELOG.md",
-    "README_KO.md"
+    "README_KO.md",
+    "PUBLISHING.md"
   ],
   "rules": [
     "SignalKit is not on Maven Central yet: run ./gradlew publishToMavenLocal in signalkit-sdk, then depend on io.github.codebywoochan:signalkit (or single modules) with mavenLocal() limited to that group.",

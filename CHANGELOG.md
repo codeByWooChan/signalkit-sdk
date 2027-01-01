@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Build
+- Maven Central publishing: Javadoc jars (Dokka), optional in-memory PGP signing, a `verifyCentralPublication` pre-flight check and a manual `Publish to Maven Central` workflow ([docs/PUBLISHING.md](docs/PUBLISHING.md)). The SDK itself is unchanged.
+
 ## [0.1.0]
 <!-- Add the release date (YYYY-MM-DD) when the v0.1.0 tag is created. -->
 
