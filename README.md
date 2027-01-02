@@ -4,16 +4,15 @@
 
 <p align="center">
   <a href="https://github.com/codeByWooChan/signalkit-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/codeByWooChan/signalkit-sdk/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://central.sonatype.com/artifact/io.github.codebywoochan/signalkit"><img alt="Maven Central" src="https://img.shields.io/maven-central/v/io.github.codebywoochan/signalkit"></a>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2563EB"></a>
   <img alt="Kotlin 2.4 (API 2.2)" src="https://img.shields.io/badge/Kotlin-2.4%20(API%202.2)-7F52FF?logo=kotlin&logoColor=white">
   <img alt="Android minSdk 26" src="https://img.shields.io/badge/Android-minSdk%2026-3DDC84?logo=android&logoColor=white">
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-2563EB">
-  <img alt="Not published to Maven Central" src="https://img.shields.io/badge/Maven%20Central-not%20published-64748B">
 </p>
 
 **SignalKit** is an Android library for apps that need structured data from the SMS and notifications a user allows, such as card approvals, bank transfers, deliveries and subscriptions. You register rules; SignalKit passes every message through a privacy gate, evaluates your rules, and, with `addMatchedSink`, hands you **only the matches**: extracted fields, rule id and version, source and time, and a duplicate key, without the message body or title. Lower-level sinks can still receive the full message when you need it ([what your code receives](#what-your-code-receives)). There is no network code, and the library manifest adds no permissions.
 
-> **Status: 0.1.0 — not published to Maven Central.** Build the SDK from source and use it through Maven Local ([Installation](#installation)). APIs may still change before 1.0.
+> **Status: 0.1.0, available on [Maven Central](https://central.sonatype.com/artifact/io.github.codebywoochan/signalkit).** APIs may still change before 1.0.
 
 ```kotlin
 class LedgerApp : Application() {
@@ -58,31 +57,42 @@ The [SignalKit app](https://github.com/codeByWooChan/signalkit-app) is a complet
 ## Installation
 Requirements: minSdk 26; compileSdk 37 or newer (the AARs declare `minCompileSdk` 37); JDK 17 to build. The SDK is compiled with Kotlin 2.4 and targets Kotlin API/language 2.2. Consumers on Kotlin 2.2 and 2.4 are verified; older versions are not tested.
 
-```bash
-git clone https://github.com/codeByWooChan/signalkit-sdk.git
-cd signalkit-sdk
-./gradlew publishToMavenLocal        # JDK 17, Android SDK platform 37; installs 0.1.0 into ~/.m2
-```
-
 ```kotlin
-// settings.gradle.kts of your app
+// settings.gradle.kts (project root)
 dependencyResolutionManagement {
     repositories {
-        exclusiveContent {
-            forRepository { mavenLocal() }
-            filter { includeGroup("io.github.codebywoochan") }
-        }
         google()
         mavenCentral()
     }
 }
-// app/build.gradle.kts
+```
+
+```kotlin
+// app/build.gradle.kts (your app module)
 dependencies {
-    implementation("io.github.codebywoochan:signalkit:0.1.0")   // resolved from Maven Local, not Maven Central
+    implementation("io.github.codebywoochan:signalkit:0.1.0")
 }
 ```
 
-The dependency resolves only after `publishToMavenLocal` has run on the same machine; adding it alone does not download anything. To build a specific release rather than `main`, clone its tag (for example `git clone --branch v0.1.0 …`); tags are listed under [Releases](https://github.com/codeByWooChan/signalkit-sdk/releases).
+The repositories go in the project's `settings.gradle.kts`, the dependency in the module that uses the SDK (usually `app/build.gradle.kts`). `signalkit` brings the collector, rules and storage modules; to pick single modules see [Module selection](#module-selection).
+
+### Building from source
+For working on the SDK itself, or trying unreleased changes from `main`: publish your build to Maven Local and let Gradle take only the SignalKit group from there.
+
+```bash
+git clone https://github.com/codeByWooChan/signalkit-sdk.git
+cd signalkit-sdk
+./gradlew publishToMavenLocal        # JDK 17, Android SDK platform 37; uses the version in gradle.properties
+```
+
+```kotlin
+// settings.gradle.kts: before google() and mavenCentral()
+exclusiveContent {
+    forRepository { mavenLocal() }
+    filter { includeGroup("io.github.codebywoochan") }
+}
+```
+To build a specific release, clone its tag (for example `git clone --branch v0.1.0 …`).
 
 ## Quick start
 1. **Manifest**: declare only what you use.
@@ -374,6 +384,18 @@ Full reference: [docs/API.md](docs/API.md).
 
 The umbrella `signalkit` artifact always brings Room, even if you never call `useStorage()`.
 
+Single modules use the same version:
+
+```kotlin
+dependencies {
+    implementation("io.github.codebywoochan:signalkit-core:0.1.0")        // model, normalization, dedup keys (JVM)
+    implementation("io.github.codebywoochan:signalkit-rules:0.1.0")       // rule engine, MatchedSignalSink (JVM)
+    implementation("io.github.codebywoochan:signalkit-collector:0.1.0")   // SMS receiver, notification listener, history
+    implementation("io.github.codebywoochan:signalkit-storage:0.1.0")     // optional Room storage
+    testImplementation("io.github.codebywoochan:signalkit-testing:0.1.0") // test helpers only, never in production
+}
+```
+
 ## Permissions and privacy
 Declare only what the features you use need.
 
@@ -414,7 +436,6 @@ Reproduce: `./gradlew :testing:testDebugUnitTest -Dbench=true`.
 More: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Roadmap
-- Maven Central publication (signing, Javadoc)
 - Stable reason codes for capability and validation messages, so apps can localize them without matching English text
 - New features only when real projects need them
 

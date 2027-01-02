@@ -4,11 +4,10 @@
 
 <p align="center">
   <a href="https://github.com/codeByWooChan/signalkit-sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/codeByWooChan/signalkit-sdk/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://central.sonatype.com/artifact/io.github.codebywoochan/signalkit"><img alt="Maven Central" src="https://img.shields.io/maven-central/v/io.github.codebywoochan/signalkit"></a>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2563EB"></a>
   <img alt="Kotlin 2.4 (API 2.2)" src="https://img.shields.io/badge/Kotlin-2.4%20(API%202.2)-7F52FF?logo=kotlin&logoColor=white">
   <img alt="Android minSdk 26" src="https://img.shields.io/badge/Android-minSdk%2026-3DDC84?logo=android&logoColor=white">
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-2563EB">
-  <img alt="Not published to Maven Central" src="https://img.shields.io/badge/Maven%20Central-not%20published-64748B">
 </p>
 
 **SignalKit** 은 사용자가 허용한 문자와 알림에서 구조화된 데이터가 필요한 앱을 위한 Android 라이브러리입니다. 카드 승인, 계좌 입출금, 택배, 구독 알림 같은 경우입니다.
@@ -16,7 +15,7 @@
 - `addMatchedSink` 를 쓰면 **일치한 결과만** 받습니다: 추출값, 규칙 ID·버전, 출처와 시각, 중복 키. 본문과 제목은 들어 있지 않습니다. 필요하면 더 낮은 수준의 sink 로 원문 전체를 받을 수도 있습니다([앱 코드가 받는 내용](#앱-코드가-받는-내용)).
 - 네트워크 코드가 없고, 라이브러리 Manifest 는 권한을 추가하지 않습니다.
 
-> **상태: 0.1.0 — Maven Central 미배포.** 소스에서 빌드해 Maven Local 로 사용합니다([설치](#설치)). 1.0 전까지 API 가 바뀔 수 있습니다.
+> **상태: 0.1.0, [Maven Central](https://central.sonatype.com/artifact/io.github.codebywoochan/signalkit) 에서 설치할 수 있습니다.** 1.0 전까지 API 가 바뀔 수 있습니다.
 
 ```kotlin
 class LedgerApp : Application() {
@@ -65,31 +64,42 @@ class LedgerApp : Application() {
 - 빌드는 JDK 17
 - Kotlin: SDK 는 Kotlin 2.4 로 빌드하며 Kotlin API/언어 2.2 를 목표로 합니다. Kotlin 2.2·2.4 로 쓰는 경우를 확인했고, 그 이전 버전은 검증하지 않았습니다.
 
-```bash
-git clone https://github.com/codeByWooChan/signalkit-sdk.git
-cd signalkit-sdk
-./gradlew publishToMavenLocal        # JDK 17, Android SDK platform 37; installs 0.1.0 into ~/.m2
-```
-
 ```kotlin
-// settings.gradle.kts of your app
+// settings.gradle.kts (project root)
 dependencyResolutionManagement {
     repositories {
-        exclusiveContent {
-            forRepository { mavenLocal() }
-            filter { includeGroup("io.github.codebywoochan") }
-        }
         google()
         mavenCentral()
     }
 }
-// app/build.gradle.kts
+```
+
+```kotlin
+// app/build.gradle.kts (your app module)
 dependencies {
-    implementation("io.github.codebywoochan:signalkit:0.1.0")   // resolved from Maven Local, not Maven Central
+    implementation("io.github.codebywoochan:signalkit:0.1.0")
 }
 ```
 
-같은 PC 에서 `publishToMavenLocal` 을 먼저 실행해야 의존성이 해결됩니다. 의존성만 추가해서는 아무것도 내려받지 않습니다. `main` 대신 특정 릴리스를 빌드하려면 해당 태그를 clone 하세요(예: `git clone --branch v0.1.0 …`). 태그 목록은 [Releases](https://github.com/codeByWooChan/signalkit-sdk/releases) 에 있습니다.
+저장소 설정은 프로젝트 루트의 `settings.gradle.kts` 에, 의존성은 SDK 를 쓰는 모듈(보통 `app/build.gradle.kts`)에 넣습니다. `signalkit` 은 collector·rules·storage 모듈을 함께 가져옵니다. 개별 모듈은 [모듈 선택](#모듈-선택)을 보세요.
+
+### 소스에서 빌드
+SDK 자체를 수정하거나 `main` 의 미출시 변경을 써 보려면, 빌드 결과를 Maven Local 에 배포하고 SignalKit 그룹만 그곳에서 받도록 설정합니다.
+
+```bash
+git clone https://github.com/codeByWooChan/signalkit-sdk.git
+cd signalkit-sdk
+./gradlew publishToMavenLocal        # JDK 17, Android SDK platform 37; uses the version in gradle.properties
+```
+
+```kotlin
+// settings.gradle.kts: before google() and mavenCentral()
+exclusiveContent {
+    forRepository { mavenLocal() }
+    filter { includeGroup("io.github.codebywoochan") }
+}
+```
+특정 릴리스를 빌드하려면 해당 태그를 clone 합니다(예: `git clone --branch v0.1.0 …`).
 
 ## 빠른 시작
 1. **Manifest:** 쓰는 것만 선언합니다.
@@ -385,6 +395,18 @@ suspend fun bigApprovals(): List<StoredEvent> {
 
 통합 아티팩트 `signalkit` 은 `useStorage()` 를 호출하지 않아도 Room 을 포함합니다.
 
+개별 모듈도 같은 버전을 씁니다.
+
+```kotlin
+dependencies {
+    implementation("io.github.codebywoochan:signalkit-core:0.1.0")        // model, normalization, dedup keys (JVM)
+    implementation("io.github.codebywoochan:signalkit-rules:0.1.0")       // rule engine, MatchedSignalSink (JVM)
+    implementation("io.github.codebywoochan:signalkit-collector:0.1.0")   // SMS receiver, notification listener, history
+    implementation("io.github.codebywoochan:signalkit-storage:0.1.0")     // optional Room storage
+    testImplementation("io.github.codebywoochan:signalkit-testing:0.1.0") // test helpers only, never in production
+}
+```
+
 ## 권한 및 개인정보 보호
 사용하는 기능에 필요한 것만 선언합니다.
 
@@ -428,7 +450,6 @@ suspend fun bigApprovals(): List<StoredEvent> {
 자세히: [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
 
 ## 로드맵
-- Maven Central 배포(서명·Javadoc)
 - 기능 상태·검증 메시지용 고정 코드(앱이 영어 문구 대조 없이 현지화할 수 있도록)
 - 새 기능은 실제 프로젝트에서 필요가 확인될 때만
 

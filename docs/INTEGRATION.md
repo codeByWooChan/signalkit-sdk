@@ -1,6 +1,6 @@
 # Integration — minimal dependency sets
 
-Verified in `integration-tests/`: a separate Gradle build inside this repository that uses **only Maven Local coordinates** (no source references, no included build; not published).
+Apps add these artifacts from Maven Central. The same dependency sets are verified in `integration-tests/`, a separate Gradle build inside this repository that resolves the SDK under development **only through Maven Local coordinates** (no source references, no included build; not published).
 
 | # | Use case | Dependency | Pulls Room? | Android? | Verified |
 |---|---|---|---|---|---|

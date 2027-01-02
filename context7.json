@@ -18,7 +18,7 @@
     "PUBLISHING.md"
   ],
   "rules": [
-    "SignalKit is not on Maven Central yet: run ./gradlew publishToMavenLocal in signalkit-sdk, then depend on io.github.codebywoochan:signalkit (or single modules) with mavenLocal() limited to that group.",
+    "Install from Maven Central: add google() and mavenCentral() in settings.gradle.kts and implementation(\"io.github.codebywoochan:signalkit:0.1.0\") in the app module, or pick single modules (signalkit-core, -rules, -collector, -storage).",
     "Declare only what you use: nothing for rules or SDK storage; RECEIVE_SMS and SmsReceiver for realtime SMS; READ_SMS for history; the SignalNotificationListener service and user-granted notification access for notifications.",
     "The SDK adds and requests no permissions; the host app requests runtime permissions and opens the notification access settings. Call SignalKit.initialize in Application.onCreate.",
     "Realtime and submit() signals pass the collection switch, allow list and keyword-based sensitive filter. readHistory applies the allow list and sensitive filter only and stores nothing; MatchedSignalSink.accept called directly checks nothing.",
